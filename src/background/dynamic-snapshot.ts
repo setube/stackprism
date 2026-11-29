@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { safeDecodeURIComponent } from '@/utils/url'
 import { isDetectablePageUrl } from '@/utils/page-support'
-import { attributionPolicyOf, createResourceAttribution, hasAttributedMatch } from '@/utils/resource-attribution'
+import { attributionPolicyOf, createResourceAttribution, hasAttributedMatch, isPackageCdnUrl } from '@/utils/resource-attribution'
 import { mergeTechnologyRecords, normalizeDynamicFallbackTechName, shortHeaderUrl } from './merge'
 import {
   createCollector,
@@ -314,10 +314,15 @@ const extractDynamicMinifiedScriptLibrary = rawUrl => {
 
 const addDynamicFrontendResourceName = (target, name, rawUrl) => {
   const key = normalizeDynamicFrontendResourceName(name)
-  if (!key || target.has(key)) {
+  if (!key) {
     return
   }
-  target.set(key, rawUrl)
+  const candidates = target.get(key)
+  if (candidates) {
+    candidates.add(rawUrl)
+  } else {
+    target.set(key, new Set([rawUrl]))
+  }
 }
 
 const collectJsDelivrPackageNames = (pathname, add) => {
@@ -458,7 +463,7 @@ const matchesDynamicFrontendCdnHints = rule => {
 
 const isDynamicFrontendResourceOnlyRule = (rule, defaultCategory) => {
   const category = rule?.category || defaultCategory || ''
-  if (category !== '前端库' || rule?.resourceOnly !== true) {
+  if (category !== '前端库' || rule?.resourceOnly !== true || rule.excludePackageCdn === true) {
     return false
   }
   return matchesDynamicFrontendCdnHints(rule)
@@ -476,9 +481,19 @@ const matchDynamicFrontendLookup = (rule, context, defaultCategory) => {
     return ''
   }
   for (const key of getDynamicFrontendRuleLookupKeys(rule)) {
-    const url = context.frontendResourceNames?.get(key)
-    if (url) {
-      return url
+    const candidates = context.frontendResourceNames?.get(key)
+    if (!candidates) continue
+    for (const url of candidates) {
+      const lowerUrl = url.toLowerCase()
+      if (!passesResourceHintLookup(rule, hint => lowerUrl.includes(hint))) continue
+      // 名称索引只收窄候选；同名包可能出现在不同 CDN、路径或代理地址里，仍需验证实际规则和资源归属。
+      if (
+        matchesCompiledRulePatterns(rule, url, (pattern, value) =>
+          hasAttributedMatch(pattern, value, context.attribution, 'identity', value.length)
+        )
+      ) {
+        return url
+      }
     }
   }
   return ''
@@ -500,11 +515,17 @@ const buildDynamicMatchContext = (snapshot, text, pageRules, textResourceEnd = 0
   // 脚本（含按脚本加载的 chunk、预加载脚本）和样式表是页面执行的资源；其余请求按 URL 判断
   const attribution = createResourceAttribution(snapshot.url, [...(snapshot.scripts || []), ...(snapshot.stylesheets || [])])
   let resourceLookup = null
+  let resourcesWithoutPackageCdn = null
   return {
     text,
     lowerText: text,
     textResourceEnd,
     resourceText,
+    matchedFrontendRules: [],
+    getResourceUrls: rule =>
+      rule.excludePackageCdn === true
+        ? (resourcesWithoutPackageCdn ??= uniqueResourceUrls.filter(url => !isPackageCdnUrl(url)))
+        : uniqueResourceUrls,
     ownResourceText: uniqueResourceUrls
       .map(url => attribution.ownPart(url))
       .filter(Boolean)
@@ -519,7 +540,7 @@ const buildDynamicMatchContext = (snapshot, text, pageRules, textResourceEnd = 0
 
 // ----- 兜底脚本与 CMS 主题资源 -----
 
-const detectDynamicMinifiedScriptFallback = (add, snapshot, currentTechnologies) => {
+const detectDynamicMinifiedScriptFallback = (add, snapshot, currentTechnologies, context) => {
   const knownNames = new Set(currentTechnologies.map(tech => normalizeDynamicFallbackTechName(tech.name)))
   const seen = new Set()
   const urls = [...new Set([...(snapshot.scripts || []), ...(snapshot.resources || [])])]
@@ -530,6 +551,22 @@ const detectDynamicMinifiedScriptFallback = (add, snapshot, currentTechnologies)
     }
     const normalized = normalizeDynamicFallbackTechName(info.name)
     if (!normalized || seen.has(normalized) || knownNames.has(normalized)) {
+      continue
+    }
+    const matchesFrontendRule = context.matchedFrontendRules.some(({ rule, policy }) => {
+      if (rule.excludePackageCdn === true && isPackageCdnUrl(rawUrl)) return false
+      if (
+        Array.isArray(rule.matchIn) &&
+        rule.matchIn.length &&
+        !rule.matchIn.some(target => ['resources', 'url', 'dynamic'].includes(target))
+      ) {
+        return false
+      }
+      return matchesCompiledRulePatterns(rule, rawUrl, (pattern, value) =>
+        hasAttributedMatch(pattern, value, context.attribution, policy, value.length)
+      )
+    })
+    if (matchesFrontendRule) {
       continue
     }
     seen.add(normalized)
@@ -589,6 +626,7 @@ const applyDynamicRuleList = (add, rules, context, sourceLabel, defaultCategory,
   for (const rule of rules) {
     const frontendLookupUrl = useFrontendLookup ? matchDynamicFrontendLookup(rule, context, defaultCategory) : ''
     if (frontendLookupUrl) {
+      context.matchedFrontendRules.push({ rule, policy: 'identity' })
       add(
         rule.category || defaultCategory || '其他库',
         rule.name,
@@ -616,16 +654,33 @@ const applyDynamicRuleList = (add, rules, context, sourceLabel, defaultCategory,
     if (!passesHintLookup(rule, lookup) || !passesLegacyHintLookup(rule, lookup)) {
       continue
     }
-    const useResourceText = resourceScoped && Boolean(context.resourceText)
-    const matchText = useResourceText ? context.resourceText : context.lowerText || context.text || ''
-    const resourceEnd = useResourceText ? matchText.length : context.textResourceEnd || 0
     const category = rule.category || defaultCategory || '其他库'
     const policy = listPolicy || attributionPolicyOf(category)
-    const accept =
-      policy === 'service' ? undefined : (pattern, value) => hasAttributedMatch(pattern, value, context.attribution, policy, resourceEnd)
-    const matched = matchesCompiledRulePatterns(rule, matchText, accept)
+    // 资源规则逐原始 URL 匹配，保留路径大小写，并让 ^ / $ 对准每条地址而非整个资源列表。
+    const matched = resourceScoped
+      ? context
+          .getResourceUrls(rule)
+          .some(value =>
+            matchesCompiledRulePatterns(
+              rule,
+              value,
+              policy === 'service'
+                ? undefined
+                : (pattern, resource) => hasAttributedMatch(pattern, resource, context.attribution, policy, resource.length)
+            )
+          )
+      : matchesCompiledRulePatterns(
+          rule,
+          context.lowerText || context.text || '',
+          policy === 'service'
+            ? undefined
+            : (pattern, value) => hasAttributedMatch(pattern, value, context.attribution, policy, context.textResourceEnd || 0)
+        )
     if (!matched) {
       continue
+    }
+    if (['前端库', '前端框架', 'UI / CSS 框架'].includes(category)) {
+      context.matchedFrontendRules.push({ rule, policy })
     }
     add(
       category,
@@ -656,7 +711,7 @@ const detectFromDynamicSnapshot = (snapshot, pageRules) => {
   applyDynamicRuleList(add, pageRules.uiFrameworks, context, 'JSON UI 框架动态规则', 'UI / CSS 框架')
   applyDynamicRuleList(add, pageRules.frontendExtra, context, 'JSON 前端库动态规则', '前端库')
   applyDynamicRuleList(add, pageRules.buildRuntime, context, 'JSON 构建运行时动态规则', '构建与运行时')
-  detectDynamicMinifiedScriptFallback(add, snapshot, technologies)
+  detectDynamicMinifiedScriptFallback(add, snapshot, technologies, context)
   applyDynamicRuleList(add, pageRules.cdnProviders, context, 'JSON CDN 动态规则', 'CDN / 托管')
   applyDynamicRuleList(add, pageRules.websitePrograms, context, 'JSON 网站程序动态规则', '网站程序', rule =>
     rule.kind ? `${rule.kind}：` : ''

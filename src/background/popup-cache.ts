@@ -17,7 +17,7 @@ import { categoryIndex, confidenceRank } from '@/utils/category-order'
 import { cleanTechnologyUrl } from '@/utils/url'
 import { isSameSite } from '@/utils/domain'
 import { cleanStringArray } from '@/utils/normalize-settings'
-import { normalizeTechName } from '@/utils/tech-name'
+import { canonicalizeTechnologyIdentity, canonicalizeTechnologyRecord, normalizeTechName } from '@/utils/tech-name'
 import { checkPageSupport } from '@/utils/page-support'
 
 export const POPUP_CACHE_STALE_MS = 2 * 60 * 1000
@@ -193,11 +193,13 @@ const mergeDisplayTechnologyRecords = (items: any[]) => {
   )
   for (const item of inferRuntimeTechnologiesFromDetectedTechnologies(normalizedItems)) {
     if (!item?.name) continue
-    const category = item.category || '其他库'
-    const key = `${category}::${item.name}`.toLowerCase()
+    const canonical = canonicalizeTechnologyRecord(item)
+    const category = canonical.category || item.category || '其他库'
+    const name = canonical.name || item.name
+    const key = canonicalizeTechnologyIdentity(item.name, item.category).key.toLowerCase()
     const current = map.get(key) || {
       category,
-      name: item.name,
+      name,
       confidence: item.confidence || '低',
       evidence: [] as string[],
       evidenceSet: new Set<string>(),
@@ -219,8 +221,8 @@ const mergeDisplayTechnologyRecords = (items: any[]) => {
         current.evidence.push(evidence)
       }
     }
-    if (item.source) {
-      current.sources.add(item.source)
+    for (const source of [...(Array.isArray(item.sources) ? item.sources : []), item.source]) {
+      if (source) current.sources.add(source)
     }
     map.set(key, current)
   }

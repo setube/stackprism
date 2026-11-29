@@ -1,4 +1,4 @@
-import { normalizeTechName } from '@/utils/tech-name'
+import { canonicalizeTechnologyIdentity, canonicalizeTechnologyRecord, normalizeTechName } from '@/utils/tech-name'
 import { safeDecodeURIComponent } from '@/utils/url'
 import { cleanStringArray } from '@/utils/normalize-settings'
 
@@ -36,7 +36,7 @@ const normalizeFrontendTechKey = (name: unknown): string =>
     .replace(/[^a-z0-9一-龥]+/g, '')
 
 export const normalizeDynamicFallbackTechName = (name: unknown): string => {
-  const normalized = normalizeFrontendTechKey(name)
+  const normalized = normalizeFrontendTechKey(String(name || '').replace(/\s+\([^()]+\)$/, ''))
   const aliases: Record<string, string> = {
     clipboardjs: 'clipboard',
     jquerycompat: 'jquery',
@@ -88,32 +88,9 @@ const phpRuntimeTechnologyNames = new Set(
   ].map(normalizeTechName)
 )
 
-const frontendAliasTechnologies: Record<string, { category: string; name: string; url?: string }> = {
-  angular: { category: '前端框架', name: 'Angular' },
-  jquery: { category: '前端框架', name: 'jQuery' },
-  jquerycompat: { category: '前端框架', name: 'jQuery' },
-  layer: { category: '前端库', name: 'Layer.js', url: 'https://layer.layui.com' },
-  preact: { category: '前端框架', name: 'Preact' },
-  react: { category: '前端框架', name: 'React' },
-  svelte: { category: '前端框架', name: 'Svelte' },
-  twitterbootstrap: { category: 'UI / CSS 框架', name: 'Bootstrap' },
-  vue: { category: '前端框架', name: 'Vue' }
-}
-
 export const canonicalizeFrontendAliasTechnologies = (items: any[]) => {
   if (!Array.isArray(items) || !items.length) return []
-
-  return items.map(item => {
-    if (!frontendTechnologyCategories.has(item?.category)) return item
-    const canonical = frontendAliasTechnologies[normalizeFrontendTechKey(item.name)]
-    if (!canonical) return item
-    return {
-      ...item,
-      category: canonical.category,
-      name: canonical.name,
-      url: canonical.url || item.url
-    }
-  })
+  return items.map(item => canonicalizeTechnologyRecord(item))
 }
 
 export const isFrontendFallbackEvidence = (value: unknown): boolean => frontendFallbackEvidencePattern.test(String(value || '').trim())
@@ -269,21 +246,29 @@ export const mergeTechnologyRecords = (items: any[]) => {
     suppressWordPressThemeDirectoryFallbacks(canonicalizeFrontendAliasTechnologies(suppressFrontendFallbackDuplicates(items)))
   )
   for (const item of inferRuntimeTechnologiesFromDetectedTechnologies(normalizedItems)) {
-    const key = `${item.category}::${item.name}`.toLowerCase()
-    const current = map.get(key) || { ...item, evidence: [] }
-    if (!current.url && item.url) {
-      current.url = item.url
+    const identity = canonicalizeTechnologyIdentity(item?.name, item?.category)
+    const normalizedItem = canonicalizeTechnologyRecord(item)
+    const key = identity.key.toLowerCase()
+    const current = map.get(key) || { ...normalizedItem, evidence: [] }
+    const itemSources = [...(Array.isArray(normalizedItem.sources) ? normalizedItem.sources : []), normalizedItem.source].filter(
+      (source): source is string => typeof source === 'string' && Boolean(source)
+    )
+    if (itemSources.length) {
+      current.sources = [...new Set([...(Array.isArray(current.sources) ? current.sources : []), ...itemSources])]
+    }
+    if (!current.url && normalizedItem.url) {
+      current.url = normalizedItem.url
     }
     // 多次扫描合并:取数值更大的版本号(按 semver 比较)
-    if (item.version && (!current.version || compareSemver(item.version, current.version) > 0)) {
-      current.version = item.version
+    if (normalizedItem.version && (!current.version || compareSemver(normalizedItem.version, current.version) > 0)) {
+      current.version = normalizedItem.version
     }
-    for (const evidence of item.evidence || []) {
+    for (const evidence of normalizedItem.evidence || []) {
       if (!current.evidence.includes(evidence)) {
         current.evidence.push(evidence)
       }
     }
-    current.confidence = strongerConfidence(current.confidence, item.confidence)
+    current.confidence = strongerConfidence(current.confidence, normalizedItem.confidence)
     map.set(key, current)
   }
   return [...map.values()].map(item => ({

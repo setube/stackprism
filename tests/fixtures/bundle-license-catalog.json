@@ -1,0 +1,2332 @@
+{
+  "source": {
+    "catalog": "https://api.cdnjs.com/libraries",
+    "retrievedOn": "2026-11-29",
+    "description": "Repository metadata and reviewed CDN identities used to generate license-comment-only rules. Shared repositories are excluded first; repository basename must then exactly equal the slug or reviewed canonical name after removing .js/.css and punctuation. Existing handwritten rules are skipped."
+  },
+  "statistics": {
+    "catalogSlugs": 4684,
+    "githubRepositories": 4373,
+    "sharedRepositories": 74,
+    "sharedRepositorySlugs": 316,
+    "repositoryNameMismatches": 733,
+    "handwrittenRepositories": 46,
+    "generatedRules": 3520
+  },
+  "samples": [
+    {
+      "slug": "html2canvas",
+      "metadataRepository": "https://github.com/niklasvh/html2canvas.git",
+      "repository": "niklasvh/html2canvas",
+      "expected": {
+        "category": "前端库",
+        "name": "html2canvas",
+        "url": "http://html2canvas.hertzen.com"
+      }
+    },
+    {
+      "slug": "blueprint",
+      "metadataRepository": "https://github.com/avinoamr/blueprint.js.git",
+      "repository": "avinoamr/blueprint.js",
+      "expected": {
+        "category": "前端库",
+        "name": "blueprint",
+        "url": "https://github.com/avinoamr/blueprint.js"
+      }
+    },
+    {
+      "slug": "jquery-scrollTo",
+      "metadataRepository": "https://github.com/flesler/jquery.scrollTo",
+      "repository": "flesler/jquery.scrollto",
+      "expected": {
+        "category": "前端库",
+        "name": "jQuery.scrollTo (flesler)",
+        "url": "https://github.com/flesler/jquery.scrollTo"
+      }
+    },
+    {
+      "slug": "jquery-scrollto",
+      "metadataRepository": "https://github.com/balupton/jquery-scrollto.git",
+      "repository": "balupton/jquery-scrollto",
+      "expected": {
+        "category": "前端库",
+        "name": "jQuery ScrollTo (balupton)",
+        "url": "https://github.com/balupton/jquery-scrollto"
+      }
+    },
+    {
+      "slug": "sortable",
+      "metadataRepository": "https://github.com/HubSpot/sortable.git",
+      "repository": "hubspot/sortable",
+      "expected": {
+        "category": "前端库",
+        "name": "HubSpot Sortable",
+        "url": "http://github.hubspot.com/sortable/"
+      }
+    },
+    {
+      "slug": "flatpickr",
+      "metadataRepository": "git+https://github.com/chmln/flatpickr.git",
+      "repository": "chmln/flatpickr",
+      "expected": {
+        "category": "前端库",
+        "name": "flatpickr",
+        "url": "https://chmln.github.io/flatpickr"
+      }
+    }
+  ],
+  "sharedRepositories": [
+    {
+      "repository": "facebook/react",
+      "entries": [
+        {
+          "slug": "react",
+          "name": "React",
+          "category": "前端框架"
+        },
+        {
+          "slug": "react-dom",
+          "name": "react-dom",
+          "category": "前端库"
+        },
+        {
+          "slug": "react-is",
+          "name": "react-is",
+          "category": "前端库"
+        },
+        {
+          "slug": "create-react-class",
+          "name": "create-react-class",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "angular/angular.js",
+      "entries": [
+        {
+          "slug": "angular-animate",
+          "name": "angular-animate",
+          "category": "前端库"
+        },
+        {
+          "slug": "angular-aria",
+          "name": "angular-aria",
+          "category": "前端库"
+        },
+        {
+          "slug": "angular-cookies",
+          "name": "angular-cookies",
+          "category": "前端库"
+        },
+        {
+          "slug": "angular-loader",
+          "name": "angular-loader",
+          "category": "前端库"
+        },
+        {
+          "slug": "angular-message-format",
+          "name": "angular-message-format",
+          "category": "前端库"
+        },
+        {
+          "slug": "angular-messages",
+          "name": "angular-messages",
+          "category": "前端库"
+        },
+        {
+          "slug": "angular-parse-ext",
+          "name": "angular-parse-ext",
+          "category": "前端库"
+        },
+        {
+          "slug": "angular-resource",
+          "name": "angular-resource",
+          "category": "前端库"
+        },
+        {
+          "slug": "angular-route",
+          "name": "angular-route",
+          "category": "前端库"
+        },
+        {
+          "slug": "angular-sanitize",
+          "name": "angular-sanitize",
+          "category": "前端库"
+        },
+        {
+          "slug": "angular-touch",
+          "name": "angular-touch",
+          "category": "前端库"
+        },
+        {
+          "slug": "angular-i18n",
+          "name": "angular-i18n",
+          "category": "前端库"
+        },
+        {
+          "slug": "angular.js",
+          "name": "Angular / AngularJS",
+          "category": "前端框架"
+        }
+      ]
+    },
+    {
+      "repository": "babel/babel",
+      "entries": [
+        {
+          "slug": "babel-standalone",
+          "name": "babel-standalone",
+          "category": "前端库"
+        },
+        {
+          "slug": "babel-polyfill",
+          "name": "babel-polyfill",
+          "category": "前端库"
+        },
+        {
+          "slug": "6to5",
+          "name": "6to5",
+          "category": "前端库"
+        },
+        {
+          "slug": "babel-core",
+          "name": "babel-core",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "aspnet/aspnetcore",
+      "entries": [
+        {
+          "slug": "microsoft-signalr",
+          "name": "microsoft-signalr",
+          "category": "前端库"
+        },
+        {
+          "slug": "aspnet-signalr",
+          "name": "aspnet-signalr",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "floating-ui/floating-ui",
+      "entries": [
+        {
+          "slug": "floating-ui-core",
+          "name": "floating-ui-core",
+          "category": "前端库"
+        },
+        {
+          "slug": "floating-ui-dom",
+          "name": "floating-ui-dom",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "alpinejs/alpine",
+      "entries": [
+        {
+          "slug": "alpinejs-morph",
+          "name": "alpinejs-morph",
+          "category": "前端库"
+        },
+        {
+          "slug": "alpinejs-collapse",
+          "name": "alpinejs-collapse",
+          "category": "前端库"
+        },
+        {
+          "slug": "alpinejs",
+          "name": "Alpine.js",
+          "category": "前端框架"
+        },
+        {
+          "slug": "alpinejs-intersect",
+          "name": "alpinejs-intersect",
+          "category": "前端库"
+        },
+        {
+          "slug": "alpinejs-resize",
+          "name": "alpinejs-resize",
+          "category": "前端库"
+        },
+        {
+          "slug": "alpinejs-anchor",
+          "name": "alpinejs-anchor",
+          "category": "前端库"
+        },
+        {
+          "slug": "alpinejs-focus",
+          "name": "alpinejs-focus",
+          "category": "前端库"
+        },
+        {
+          "slug": "alpinejs-persist",
+          "name": "alpinejs-persist",
+          "category": "前端库"
+        },
+        {
+          "slug": "alpinejs-mask",
+          "name": "alpinejs-mask",
+          "category": "前端库"
+        },
+        {
+          "slug": "alpinejs-sort",
+          "name": "alpinejs-sort",
+          "category": "前端库"
+        },
+        {
+          "slug": "alpinejs-ui",
+          "name": "alpinejs-ui",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "airbnb/lottie-web",
+      "entries": [
+        {
+          "slug": "bodymovin",
+          "name": "bodymovin",
+          "category": "前端库"
+        },
+        {
+          "slug": "lottie-web",
+          "name": "lottie-web",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "zurb/foundation-sites",
+      "entries": [
+        {
+          "slug": "foundation",
+          "name": "Foundation",
+          "category": "UI / CSS 框架"
+        },
+        {
+          "slug": "foundation-essential",
+          "name": "foundation-essential",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "mobxjs/mobx",
+      "entries": [
+        {
+          "slug": "mobx-react-lite",
+          "name": "mobx-react-lite",
+          "category": "前端库"
+        },
+        {
+          "slug": "mobx",
+          "name": "MobX",
+          "category": "前端库"
+        },
+        {
+          "slug": "mobx-react",
+          "name": "mobx-react",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "babylonjs/babylon.js",
+      "entries": [
+        {
+          "slug": "babylonjs",
+          "name": "Babylon.js",
+          "category": "前端库"
+        },
+        {
+          "slug": "babylonjs-loaders",
+          "name": "babylonjs-loaders",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "plotly/dash",
+      "entries": [
+        {
+          "slug": "dash-core-components",
+          "name": "dash-core-components",
+          "category": "前端库"
+        },
+        {
+          "slug": "dash-html-components",
+          "name": "dash-html-components",
+          "category": "前端库"
+        },
+        {
+          "slug": "dash-renderer",
+          "name": "dash-renderer",
+          "category": "前端库"
+        },
+        {
+          "slug": "dash-table",
+          "name": "dash-table",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "handsontable/handsontable",
+      "entries": [
+        {
+          "slug": "handsontable",
+          "name": "handsontable",
+          "category": "前端库"
+        },
+        {
+          "slug": "jquery-handsontable",
+          "name": "jquery-handsontable",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "sweetalert2/sweetalert2",
+      "entries": [
+        {
+          "slug": "limonte-sweetalert2",
+          "name": "limonte-sweetalert2",
+          "category": "前端库"
+        },
+        {
+          "slug": "sweetalert2",
+          "name": "sweetalert2",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "infernojs/inferno",
+      "entries": [
+        {
+          "slug": "inferno",
+          "name": "Inferno",
+          "category": "前端框架"
+        },
+        {
+          "slug": "inferno-compat",
+          "name": "inferno-compat",
+          "category": "前端库"
+        },
+        {
+          "slug": "inferno-create-element",
+          "name": "inferno-create-element",
+          "category": "前端库"
+        },
+        {
+          "slug": "inferno-hyperscript",
+          "name": "inferno-hyperscript",
+          "category": "前端库"
+        },
+        {
+          "slug": "inferno-mobx",
+          "name": "inferno-mobx",
+          "category": "前端库"
+        },
+        {
+          "slug": "inferno-redux",
+          "name": "inferno-redux",
+          "category": "前端库"
+        },
+        {
+          "slug": "inferno-router",
+          "name": "inferno-router",
+          "category": "前端库"
+        },
+        {
+          "slug": "inferno-server",
+          "name": "inferno-server",
+          "category": "前端库"
+        },
+        {
+          "slug": "inferno-shared",
+          "name": "inferno-shared",
+          "category": "前端库"
+        },
+        {
+          "slug": "inferno-test-utils",
+          "name": "inferno-test-utils",
+          "category": "前端库"
+        },
+        {
+          "slug": "inferno-vnode-flags",
+          "name": "inferno-vnode-flags",
+          "category": "前端库"
+        },
+        {
+          "slug": "inferno-component",
+          "name": "inferno-component",
+          "category": "前端库"
+        },
+        {
+          "slug": "inferno-create-class",
+          "name": "inferno-create-class",
+          "category": "前端库"
+        },
+        {
+          "slug": "inferno-devtools",
+          "name": "inferno-devtools",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "ag-grid/ag-grid",
+      "entries": [
+        {
+          "slug": "ag-grid",
+          "name": "ag-grid",
+          "category": "前端库"
+        },
+        {
+          "slug": "ag-grid-enterprise",
+          "name": "ag-grid-enterprise",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "highcharts/highcharts",
+      "entries": [
+        {
+          "slug": "highcharts",
+          "name": "Highcharts",
+          "category": "前端库"
+        },
+        {
+          "slug": "highmaps",
+          "name": "highmaps",
+          "category": "前端库"
+        },
+        {
+          "slug": "highstock",
+          "name": "highstock",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "acornjs/acorn",
+      "entries": [
+        {
+          "slug": "acorn-walk",
+          "name": "acorn-walk",
+          "category": "前端库"
+        },
+        {
+          "slug": "acorn-loose",
+          "name": "acorn-loose",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "matteobruni/tsparticles",
+      "entries": [
+        {
+          "slug": "tsparticles",
+          "name": "tsparticles",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-all",
+          "name": "tsparticles-all",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-basic",
+          "name": "tsparticles-basic",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-interaction-external-bounce",
+          "name": "tsparticles-interaction-external-bounce",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-interaction-external-slow",
+          "name": "tsparticles-interaction-external-slow",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-plugin-easing-quad",
+          "name": "tsparticles-plugin-easing-quad",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-plugin-infection",
+          "name": "tsparticles-plugin-infection",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-shape-circle",
+          "name": "tsparticles-shape-circle",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-shape-heart",
+          "name": "tsparticles-shape-heart",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-shape-multiline-text",
+          "name": "tsparticles-shape-multiline-text",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-demo-configs",
+          "name": "tsparticles-demo-configs",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-interaction-external-attract",
+          "name": "tsparticles-interaction-external-attract",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-interaction-external-connect",
+          "name": "tsparticles-interaction-external-connect",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-interaction-external-push",
+          "name": "tsparticles-interaction-external-push",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-interaction-external-remove",
+          "name": "tsparticles-interaction-external-remove",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-interaction-particles-repulse",
+          "name": "tsparticles-interaction-particles-repulse",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-path-curves",
+          "name": "tsparticles-path-curves",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-path-svg",
+          "name": "tsparticles-path-svg",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-plugin-absorbers",
+          "name": "tsparticles-plugin-absorbers",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-plugin-canvas-mask",
+          "name": "tsparticles-plugin-canvas-mask",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-plugin-easing-circ",
+          "name": "tsparticles-plugin-easing-circ",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-plugin-easing-quart",
+          "name": "tsparticles-plugin-easing-quart",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-plugin-export-video",
+          "name": "tsparticles-plugin-export-video",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-plugin-hsv-color",
+          "name": "tsparticles-plugin-hsv-color",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-plugin-polygon-mask",
+          "name": "tsparticles-plugin-polygon-mask",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-shape-image",
+          "name": "tsparticles-shape-image",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-shape-line",
+          "name": "tsparticles-shape-line",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-shape-path",
+          "name": "tsparticles-shape-path",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-shape-rounded-rect",
+          "name": "tsparticles-shape-rounded-rect",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-shape-spiral",
+          "name": "tsparticles-shape-spiral",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-shape-square",
+          "name": "tsparticles-shape-square",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-shape-star",
+          "name": "tsparticles-shape-star",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-shape-text",
+          "name": "tsparticles-shape-text",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-updater-destroy",
+          "name": "tsparticles-updater-destroy",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-updater-gradient",
+          "name": "tsparticles-updater-gradient",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-updater-opacity",
+          "name": "tsparticles-updater-opacity",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-updater-orbit",
+          "name": "tsparticles-updater-orbit",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-updater-roll",
+          "name": "tsparticles-updater-roll",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-updater-rotate",
+          "name": "tsparticles-updater-rotate",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-updater-tilt",
+          "name": "tsparticles-updater-tilt",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-confetti",
+          "name": "tsparticles-confetti",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-engine",
+          "name": "tsparticles-engine",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-fireworks",
+          "name": "tsparticles-fireworks",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-interaction-external-bubble",
+          "name": "tsparticles-interaction-external-bubble",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-interaction-external-grab",
+          "name": "tsparticles-interaction-external-grab",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-interaction-external-pause",
+          "name": "tsparticles-interaction-external-pause",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-interaction-external-repulse",
+          "name": "tsparticles-interaction-external-repulse",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-interaction-external-trail",
+          "name": "tsparticles-interaction-external-trail",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-interaction-light",
+          "name": "tsparticles-interaction-light",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-interaction-particles-attract",
+          "name": "tsparticles-interaction-particles-attract",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-interaction-particles-collisions",
+          "name": "tsparticles-interaction-particles-collisions",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-interaction-particles-links",
+          "name": "tsparticles-interaction-particles-links",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-move-base",
+          "name": "tsparticles-move-base",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-move-parallax",
+          "name": "tsparticles-move-parallax",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-particles.js",
+          "name": "tsparticles-particles.js",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-path-perlin-noise",
+          "name": "tsparticles-path-perlin-noise",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-path-polygon",
+          "name": "tsparticles-path-polygon",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-path-simplex-noise",
+          "name": "tsparticles-path-simplex-noise",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-plugin-easing-back",
+          "name": "tsparticles-plugin-easing-back",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-plugin-easing-cubic",
+          "name": "tsparticles-plugin-easing-cubic",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-plugin-easing-expo",
+          "name": "tsparticles-plugin-easing-expo",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-plugin-easing-quint",
+          "name": "tsparticles-plugin-easing-quint",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-plugin-easing-sine",
+          "name": "tsparticles-plugin-easing-sine",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-plugin-emitters",
+          "name": "tsparticles-plugin-emitters",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-plugin-export-image",
+          "name": "tsparticles-plugin-export-image",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-plugin-export-json",
+          "name": "tsparticles-plugin-export-json",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-plugin-motion",
+          "name": "tsparticles-plugin-motion",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-plugin-sounds",
+          "name": "tsparticles-plugin-sounds",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-shape-arrow",
+          "name": "tsparticles-shape-arrow",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-shape-bubble",
+          "name": "tsparticles-shape-bubble",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-shape-cards",
+          "name": "tsparticles-shape-cards",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-shape-cog",
+          "name": "tsparticles-shape-cog",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-shape-polygon",
+          "name": "tsparticles-shape-polygon",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-shape-rounded-polygon",
+          "name": "tsparticles-shape-rounded-polygon",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-slim",
+          "name": "tsparticles-slim",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-updater-color",
+          "name": "tsparticles-updater-color",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-updater-life",
+          "name": "tsparticles-updater-life",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-updater-out-modes",
+          "name": "tsparticles-updater-out-modes",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-updater-size",
+          "name": "tsparticles-updater-size",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-updater-stroke-color",
+          "name": "tsparticles-updater-stroke-color",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-updater-twinkle",
+          "name": "tsparticles-updater-twinkle",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-updater-wobble",
+          "name": "tsparticles-updater-wobble",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-updater-angle",
+          "name": "tsparticles-updater-angle",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "mrmrs/colors",
+      "entries": [
+        {
+          "slug": "colors",
+          "name": "colors",
+          "category": "前端库"
+        },
+        {
+          "slug": "colors.css",
+          "name": "colors.css",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "getsentry/sentry-javascript",
+      "entries": [
+        {
+          "slug": "sentry-browser",
+          "name": "sentry-browser",
+          "category": "前端库"
+        },
+        {
+          "slug": "sentry-tracing",
+          "name": "sentry-tracing",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "alibaba/rax",
+      "entries": [
+        {
+          "slug": "rax",
+          "name": "rax",
+          "category": "前端库"
+        },
+        {
+          "slug": "driver-dom",
+          "name": "driver-dom",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "olifolkerd/tabulator",
+      "entries": [
+        {
+          "slug": "tabulator-tables",
+          "name": "tabulator-tables",
+          "category": "前端库"
+        },
+        {
+          "slug": "tabulator",
+          "name": "tabulator",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "eonasdan/tempus-dominus",
+      "entries": [
+        {
+          "slug": "bootstrap-datetimepicker",
+          "name": "bootstrap-datetimepicker",
+          "category": "前端库"
+        },
+        {
+          "slug": "tempus-dominus",
+          "name": "tempus-dominus",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "needim/noty",
+      "entries": [
+        {
+          "slug": "jquery-noty",
+          "name": "jquery-noty",
+          "category": "前端库"
+        },
+        {
+          "slug": "noty",
+          "name": "noty",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "antvis/x6",
+      "entries": [
+        {
+          "slug": "antv-x6",
+          "name": "antv-x6",
+          "category": "前端库"
+        },
+        {
+          "slug": "antv-x6-react-shape",
+          "name": "antv-x6-react-shape",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "robinherbots/inputmask",
+      "entries": [
+        {
+          "slug": "jquery.inputmask",
+          "name": "jquery.inputmask",
+          "category": "前端库"
+        },
+        {
+          "slug": "inputmask",
+          "name": "inputmask",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "vmware/clarity",
+      "entries": [
+        {
+          "slug": "clarity-icons",
+          "name": "clarity-icons",
+          "category": "前端库"
+        },
+        {
+          "slug": "clarity-ui",
+          "name": "clarity-ui",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "clientio/joint",
+      "entries": [
+        {
+          "slug": "joint-layout-directed-graph",
+          "name": "joint-layout-directed-graph",
+          "category": "前端库"
+        },
+        {
+          "slug": "jointjs",
+          "name": "jointjs",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "angular-ui/ui-grid",
+      "entries": [
+        {
+          "slug": "angular-ui-grid",
+          "name": "angular-ui-grid",
+          "category": "前端库"
+        },
+        {
+          "slug": "ng-grid",
+          "name": "ng-grid",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "andrewtelnov/surveyjs",
+      "entries": [
+        {
+          "slug": "survey-vue",
+          "name": "survey-vue",
+          "category": "前端库"
+        },
+        {
+          "slug": "survey-jquery",
+          "name": "survey-jquery",
+          "category": "前端库"
+        },
+        {
+          "slug": "survey-knockout",
+          "name": "survey-knockout",
+          "category": "前端库"
+        },
+        {
+          "slug": "survey-angular",
+          "name": "survey-angular",
+          "category": "前端库"
+        },
+        {
+          "slug": "survey-react",
+          "name": "survey-react",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "algolia/docsearch",
+      "entries": [
+        {
+          "slug": "docsearch-css",
+          "name": "docsearch-css",
+          "category": "前端库"
+        },
+        {
+          "slug": "docsearch-js",
+          "name": "docsearch-js",
+          "category": "前端库"
+        },
+        {
+          "slug": "docsearch.js",
+          "name": "docsearch.js",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "opal/opal",
+      "entries": [
+        {
+          "slug": "opal",
+          "name": "opal",
+          "category": "前端库"
+        },
+        {
+          "slug": "opal-parser",
+          "name": "opal-parser",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "blueimp/javascript-load-image",
+      "entries": [
+        {
+          "slug": "blueimp-load-image",
+          "name": "blueimp-load-image",
+          "category": "前端库"
+        },
+        {
+          "slug": "Nestable",
+          "name": "Nestable",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "algolia/instantsearch.js",
+      "entries": [
+        {
+          "slug": "instantsearch.js",
+          "name": "instantsearch.js",
+          "category": "前端库"
+        },
+        {
+          "slug": "react-instantsearch-theme-algolia",
+          "name": "react-instantsearch-theme-algolia",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "airbnb/polyglot.js",
+      "entries": [
+        {
+          "slug": "node-polyglot",
+          "name": "node-polyglot",
+          "category": "前端库"
+        },
+        {
+          "slug": "polyglot.js",
+          "name": "polyglot.js",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "iamcal/emoji-data",
+      "entries": [
+        {
+          "slug": "emoji-datasource",
+          "name": "emoji-datasource",
+          "category": "前端库"
+        },
+        {
+          "slug": "emoji-datasource-apple",
+          "name": "emoji-datasource-apple",
+          "category": "前端库"
+        },
+        {
+          "slug": "emoji-datasource-facebook",
+          "name": "emoji-datasource-facebook",
+          "category": "前端库"
+        },
+        {
+          "slug": "emoji-datasource-google",
+          "name": "emoji-datasource-google",
+          "category": "前端库"
+        },
+        {
+          "slug": "emoji-datasource-twitter",
+          "name": "emoji-datasource-twitter",
+          "category": "前端库"
+        },
+        {
+          "slug": "emoji-datasource-messenger",
+          "name": "emoji-datasource-messenger",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "libp2p/js-libp2p",
+      "entries": [
+        {
+          "slug": "libp2p",
+          "name": "libp2p",
+          "category": "前端库"
+        },
+        {
+          "slug": "libp2p-kad-dht",
+          "name": "libp2p-kad-dht",
+          "category": "前端库"
+        },
+        {
+          "slug": "libp2p-webrtc",
+          "name": "libp2p-webrtc",
+          "category": "前端库"
+        },
+        {
+          "slug": "libp2p-websockets",
+          "name": "libp2p-websockets",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "bgrins/spectrum",
+      "entries": [
+        {
+          "slug": "spectrum",
+          "name": "spectrum",
+          "category": "前端库"
+        },
+        {
+          "slug": "spectrum-i18n",
+          "name": "spectrum-i18n",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "orioncactus/pretendard",
+      "entries": [
+        {
+          "slug": "pretendard",
+          "name": "pretendard",
+          "category": "前端库"
+        },
+        {
+          "slug": "pretendard-gov",
+          "name": "pretendard-gov",
+          "category": "前端库"
+        },
+        {
+          "slug": "pretendard-std",
+          "name": "pretendard-std",
+          "category": "前端库"
+        },
+        {
+          "slug": "pretendard-jp",
+          "name": "pretendard-jp",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "shakiba/stage.js",
+      "entries": [
+        {
+          "slug": "cutjs",
+          "name": "cutjs",
+          "category": "前端库"
+        },
+        {
+          "slug": "stage.js",
+          "name": "stage.js",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "brutaldesign/swipebox",
+      "entries": [
+        {
+          "slug": "jquery.swipebox",
+          "name": "jquery.swipebox",
+          "category": "前端库"
+        },
+        {
+          "slug": "swipebox",
+          "name": "swipebox",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "pnp/pnp",
+      "entries": [
+        {
+          "slug": "pnp-logging",
+          "name": "pnp-logging",
+          "category": "前端库"
+        },
+        {
+          "slug": "pnp-graph",
+          "name": "pnp-graph",
+          "category": "前端库"
+        },
+        {
+          "slug": "pnp-sp",
+          "name": "pnp-sp",
+          "category": "前端库"
+        },
+        {
+          "slug": "pnp-common",
+          "name": "pnp-common",
+          "category": "前端库"
+        },
+        {
+          "slug": "pnp-config-store",
+          "name": "pnp-config-store",
+          "category": "前端库"
+        },
+        {
+          "slug": "pnp-odata",
+          "name": "pnp-odata",
+          "category": "前端库"
+        },
+        {
+          "slug": "pnp-pnpjs",
+          "name": "pnp-pnpjs",
+          "category": "前端库"
+        },
+        {
+          "slug": "pnp-sp-addinhelpers",
+          "name": "pnp-sp-addinhelpers",
+          "category": "前端库"
+        },
+        {
+          "slug": "pnp-sp-clientsvc",
+          "name": "pnp-sp-clientsvc",
+          "category": "前端库"
+        },
+        {
+          "slug": "pnp-sp-taxonomy",
+          "name": "pnp-sp-taxonomy",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "devexpress/devextreme",
+      "entries": [
+        {
+          "slug": "devexpress-diagram",
+          "name": "devexpress-diagram",
+          "category": "前端库"
+        },
+        {
+          "slug": "devexpress-gantt",
+          "name": "devexpress-gantt",
+          "category": "前端库"
+        },
+        {
+          "slug": "devextreme",
+          "name": "DevExtreme",
+          "category": "UI / CSS 框架"
+        },
+        {
+          "slug": "devextreme-dist",
+          "name": "devextreme-dist",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "allmarkedup/purl",
+      "entries": [
+        {
+          "slug": "jquery-url-parser",
+          "name": "jquery-url-parser",
+          "category": "前端库"
+        },
+        {
+          "slug": "purl",
+          "name": "purl",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "getify/asynquence",
+      "entries": [
+        {
+          "slug": "asynquence",
+          "name": "asynquence",
+          "category": "前端库"
+        },
+        {
+          "slug": "asynquence-contrib",
+          "name": "asynquence-contrib",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "aurelia/aurelia",
+      "entries": [
+        {
+          "slug": "aurelia",
+          "name": "Aurelia",
+          "category": "前端框架"
+        },
+        {
+          "slug": "aurelia-script",
+          "name": "aurelia-script",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "ipfs/helia",
+      "entries": [
+        {
+          "slug": "helia",
+          "name": "helia",
+          "category": "前端库"
+        },
+        {
+          "slug": "helia-unixfs",
+          "name": "helia-unixfs",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "webcomponents/polyfills",
+      "entries": [
+        {
+          "slug": "shadydom",
+          "name": "shadydom",
+          "category": "前端库"
+        },
+        {
+          "slug": "webcomponents-template-polyfill",
+          "name": "webcomponents-template-polyfill",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "ant-design/ant-design-icons",
+      "entries": [
+        {
+          "slug": "ant-design-icons",
+          "name": "ant-design-icons",
+          "category": "前端库"
+        },
+        {
+          "slug": "ant-design-icons-svg",
+          "name": "ant-design-icons-svg",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "kmalakoff/knockback",
+      "entries": [
+        {
+          "slug": "knockback",
+          "name": "knockback",
+          "category": "前端库"
+        },
+        {
+          "slug": "knockback-core-stack",
+          "name": "knockback-core-stack",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "js-data/js-data-angular",
+      "entries": [
+        {
+          "slug": "angular-data",
+          "name": "angular-data",
+          "category": "前端库"
+        },
+        {
+          "slug": "js-data-angular",
+          "name": "js-data-angular",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "millermedeiros/requirejs-plugins",
+      "entries": [
+        {
+          "slug": "requirejs-async",
+          "name": "requirejs-async",
+          "category": "前端库"
+        },
+        {
+          "slug": "requirejs-plugins",
+          "name": "requirejs-plugins",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "nghuuphuoc/bootstrapvalidator",
+      "entries": [
+        {
+          "slug": "bootstrap-validator",
+          "name": "bootstrap-validator",
+          "category": "前端库"
+        },
+        {
+          "slug": "jquery.bootstrapvalidator",
+          "name": "jquery.bootstrapvalidator",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "afassoftware/maquette",
+      "entries": [
+        {
+          "slug": "maquette",
+          "name": "maquette",
+          "category": "前端库"
+        },
+        {
+          "slug": "domplotter",
+          "name": "domplotter",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "botmonster/jquery-bootpag",
+      "entries": [
+        {
+          "slug": "jquery-bootpag",
+          "name": "jquery-bootpag",
+          "category": "前端库"
+        },
+        {
+          "slug": "bootpag",
+          "name": "bootpag",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "airbrake/airbrake-js",
+      "entries": [
+        {
+          "slug": "airbrake-browser",
+          "name": "airbrake-browser",
+          "category": "前端库"
+        },
+        {
+          "slug": "airbrake-js",
+          "name": "airbrake-js",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "mdbootstrap/perfect-scrollbar",
+      "entries": [
+        {
+          "slug": "jquery.perfect-scrollbar",
+          "name": "jquery.perfect-scrollbar",
+          "category": "前端库"
+        },
+        {
+          "slug": "perfect-scrollbar",
+          "name": "perfect-scrollbar",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "deepstreamio/deepstream.io-client-js",
+      "entries": [
+        {
+          "slug": "deepstream-client",
+          "name": "deepstream-client",
+          "category": "前端库"
+        },
+        {
+          "slug": "deepstream.io-client-js",
+          "name": "deepstream.io-client-js",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "mistic100/bootstrap-confirmation",
+      "entries": [
+        {
+          "slug": "mistic100-Bootstrap-Confirmation",
+          "name": "mistic100-Bootstrap-Confirmation",
+          "category": "前端库"
+        },
+        {
+          "slug": "bootstrap-confirmation2",
+          "name": "bootstrap-confirmation2",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "snikch/jquery.dirtyforms",
+      "entries": [
+        {
+          "slug": "jquery.dirtyforms",
+          "name": "jquery.dirtyforms",
+          "category": "前端库"
+        },
+        {
+          "slug": "jquery.dirtyforms.dialogs.blockui",
+          "name": "jquery.dirtyforms.dialogs.blockui",
+          "category": "前端库"
+        },
+        {
+          "slug": "jquery.dirtyforms.dialogs.bootstrap",
+          "name": "jquery.dirtyforms.dialogs.bootstrap",
+          "category": "前端库"
+        },
+        {
+          "slug": "jquery.dirtyforms.dialogs.facebox",
+          "name": "jquery.dirtyforms.dialogs.facebox",
+          "category": "前端库"
+        },
+        {
+          "slug": "jquery.dirtyforms.dialogs.jquery-ui",
+          "name": "jquery.dirtyforms.dialogs.jquery-ui",
+          "category": "前端库"
+        },
+        {
+          "slug": "jquery.dirtyforms.dialogs.pnotify",
+          "name": "jquery.dirtyforms.dialogs.pnotify",
+          "category": "前端库"
+        },
+        {
+          "slug": "jquery.dirtyforms.helpers.alwaysdirty",
+          "name": "jquery.dirtyforms.helpers.alwaysdirty",
+          "category": "前端库"
+        },
+        {
+          "slug": "jquery.dirtyforms.helpers.ckeditor",
+          "name": "jquery.dirtyforms.helpers.ckeditor",
+          "category": "前端库"
+        },
+        {
+          "slug": "jquery.dirtyforms.helpers.tinymce",
+          "name": "jquery.dirtyforms.helpers.tinymce",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "chawyehsu/lxgw-wenkai-webfont",
+      "entries": [
+        {
+          "slug": "lxgw-wenkai-screen-webfont",
+          "name": "lxgw-wenkai-screen-webfont",
+          "category": "前端库"
+        },
+        {
+          "slug": "lxgw-wenkai-webfont",
+          "name": "lxgw-wenkai-webfont",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "atmosphere/atmosphere-javascript",
+      "entries": [
+        {
+          "slug": "atmosphere",
+          "name": "atmosphere",
+          "category": "前端库"
+        },
+        {
+          "slug": "jquery.atmosphere",
+          "name": "jquery.atmosphere",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "authy/authy-form-helpers",
+      "entries": [
+        {
+          "slug": "authy-form-helpers",
+          "name": "authy-form-helpers",
+          "category": "前端库"
+        },
+        {
+          "slug": "authy-forms.css",
+          "name": "authy-forms.css",
+          "category": "前端库"
+        },
+        {
+          "slug": "authy-forms.js",
+          "name": "authy-forms.js",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "descope/descope-js",
+      "entries": [
+        {
+          "slug": "descope-access-key-management-widget",
+          "name": "descope-access-key-management-widget",
+          "category": "前端库"
+        },
+        {
+          "slug": "descope-applications-portal-widget",
+          "name": "descope-applications-portal-widget",
+          "category": "前端库"
+        },
+        {
+          "slug": "descope-audit-management-widget",
+          "name": "descope-audit-management-widget",
+          "category": "前端库"
+        },
+        {
+          "slug": "descope-role-management-widget",
+          "name": "descope-role-management-widget",
+          "category": "前端库"
+        },
+        {
+          "slug": "descope-user-management-widget",
+          "name": "descope-user-management-widget",
+          "category": "前端库"
+        },
+        {
+          "slug": "descope-user-profile-widget",
+          "name": "descope-user-profile-widget",
+          "category": "前端库"
+        },
+        {
+          "slug": "descope-web-component",
+          "name": "descope-web-component",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "datatables/dist-datatables-buttons",
+      "entries": [
+        {
+          "slug": "datatables-buttons",
+          "name": "datatables-buttons",
+          "category": "前端库"
+        },
+        {
+          "slug": "datatables.net-buttons",
+          "name": "datatables.net-buttons",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "datatables/dist-datatables-responsive",
+      "entries": [
+        {
+          "slug": "datatables-responsive",
+          "name": "datatables-responsive",
+          "category": "前端库"
+        },
+        {
+          "slug": "datatables.net-responsive",
+          "name": "datatables.net-responsive",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "tsparticles/presets",
+      "entries": [
+        {
+          "slug": "tsparticles-preset-big-circles",
+          "name": "tsparticles-preset-big-circles",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-preset-bubbles",
+          "name": "tsparticles-preset-bubbles",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-preset-confetti",
+          "name": "tsparticles-preset-confetti",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-preset-fire",
+          "name": "tsparticles-preset-fire",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-preset-firefly",
+          "name": "tsparticles-preset-firefly",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-preset-fireworks",
+          "name": "tsparticles-preset-fireworks",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-preset-fountain",
+          "name": "tsparticles-preset-fountain",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-preset-hyperspace",
+          "name": "tsparticles-preset-hyperspace",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-preset-links",
+          "name": "tsparticles-preset-links",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-preset-sea-anemone",
+          "name": "tsparticles-preset-sea-anemone",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-preset-snow",
+          "name": "tsparticles-preset-snow",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-preset-stars",
+          "name": "tsparticles-preset-stars",
+          "category": "前端库"
+        },
+        {
+          "slug": "tsparticles-preset-triangles",
+          "name": "tsparticles-preset-triangles",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "arkanenetwork/web3-arkane-provider",
+      "entries": [
+        {
+          "slug": "venly-web3-provider",
+          "name": "venly-web3-provider",
+          "category": "前端库"
+        },
+        {
+          "slug": "web3-arkane-provider",
+          "name": "web3-arkane-provider",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "lacussolutions/br-utils-js",
+      "entries": [
+        {
+          "slug": "cnpj-utils",
+          "name": "cnpj-utils",
+          "category": "前端库"
+        },
+        {
+          "slug": "cpf-utils",
+          "name": "cpf-utils",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "arkanenetwork/arkane-connect",
+      "entries": [
+        {
+          "slug": "venly-connect",
+          "name": "venly-connect",
+          "category": "前端库"
+        },
+        {
+          "slug": "arkane-connect",
+          "name": "arkane-connect",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "simonabadoiu/cdnjs-test-package",
+      "entries": [
+        {
+          "slug": "cdnjs-test-package-git",
+          "name": "cdnjs-test-package-git",
+          "category": "前端库"
+        },
+        {
+          "slug": "cdnjs-test-package-npm",
+          "name": "cdnjs-test-package-npm",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "xtuc/hi-sven",
+      "entries": [
+        {
+          "slug": "hey-sven",
+          "name": "hey-sven",
+          "category": "前端库"
+        },
+        {
+          "slug": "hi-sven",
+          "name": "hi-sven",
+          "category": "前端库"
+        },
+        {
+          "slug": "hi-sven-git",
+          "name": "hi-sven-git",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "ag-charts/ag-charts",
+      "entries": [
+        {
+          "slug": "ag-charts-community",
+          "name": "ag-charts-community",
+          "category": "前端库"
+        },
+        {
+          "slug": "ag-charts-enterprise",
+          "name": "ag-charts-enterprise",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "adamlui/js-utils",
+      "entries": [
+        {
+          "slug": "generate-ip",
+          "name": "generate-ip",
+          "category": "前端库"
+        },
+        {
+          "slug": "generate-pw",
+          "name": "generate-pw",
+          "category": "前端库"
+        }
+      ]
+    }
+  ],
+  "nameMismatchExamples": [
+    {
+      "repository": "tailwindlabs/tailwindcss",
+      "reason": "repository_name_mismatch",
+      "entries": [
+        {
+          "slug": "tailwindcss-browser",
+          "name": "tailwindcss-browser",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "mermaid-js/mermaid",
+      "reason": "repository_name_mismatch",
+      "entries": [
+        {
+          "slug": "mermaid-layout-elk",
+          "name": "mermaid-layout-elk",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "juliangarnier/anime",
+      "reason": "repository_name_mismatch",
+      "entries": [
+        {
+          "slug": "animejs",
+          "name": "animejs",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "datatables/plugins",
+      "reason": "repository_name_mismatch",
+      "entries": [
+        {
+          "slug": "datatables-plugins",
+          "name": "datatables-plugins",
+          "category": "前端库"
+        }
+      ]
+    },
+    {
+      "repository": "angular-translate/bower-angular-translate",
+      "reason": "repository_name_mismatch",
+      "entries": [
+        {
+          "slug": "angular-translate",
+          "name": "angular-translate",
+          "category": "前端库"
+        }
+      ]
+    }
+  ],
+  "handwrittenRepositories": [
+    {
+      "repository": "vuejs/vue",
+      "category": "前端框架",
+      "name": "Vue"
+    },
+    {
+      "repository": "twbs/bootstrap",
+      "category": "UI / CSS 框架",
+      "name": "Bootstrap"
+    },
+    {
+      "repository": "mrdoob/three.js",
+      "category": "前端库",
+      "name": "Three.js"
+    },
+    {
+      "repository": "d3/d3",
+      "category": "前端库",
+      "name": "D3.js"
+    },
+    {
+      "repository": "mzabriskie/axios",
+      "category": "前端库",
+      "name": "Axios"
+    },
+    {
+      "repository": "angular/angular",
+      "category": "前端框架",
+      "name": "Angular"
+    },
+    {
+      "repository": "knsv/mermaid",
+      "category": "前端库",
+      "name": "Mermaid"
+    },
+    {
+      "repository": "chartjs/chart.js",
+      "category": "前端库",
+      "name": "Chart.js"
+    },
+    {
+      "repository": "apache/echarts",
+      "category": "前端库",
+      "name": "ECharts"
+    },
+    {
+      "repository": "socketio/socket.io",
+      "category": "前端库",
+      "name": "Socket.IO"
+    },
+    {
+      "repository": "lodash/lodash",
+      "category": "前端库",
+      "name": "Lodash"
+    },
+    {
+      "repository": "reactjs/redux",
+      "category": "前端库",
+      "name": "Redux"
+    },
+    {
+      "repository": "jquery/jquery",
+      "category": "前端框架",
+      "name": "jQuery"
+    },
+    {
+      "repository": "reactjs/react-router",
+      "category": "前端库",
+      "name": "React Router"
+    },
+    {
+      "repository": "pixijs/pixi.js",
+      "category": "前端库",
+      "name": "PixiJS"
+    },
+    {
+      "repository": "iamkun/dayjs",
+      "category": "前端库",
+      "name": "Day.js"
+    },
+    {
+      "repository": "moment/moment",
+      "category": "前端库",
+      "name": "Moment.js"
+    },
+    {
+      "repository": "quilljs/quill",
+      "category": "前端库",
+      "name": "Quill"
+    },
+    {
+      "repository": "microsoft/monaco-editor",
+      "category": "前端库",
+      "name": "Monaco Editor"
+    },
+    {
+      "repository": "leaflet/leaflet",
+      "category": "前端库",
+      "name": "Leaflet"
+    },
+    {
+      "repository": "nolimits4web/swiper",
+      "category": "前端库",
+      "name": "Swiper"
+    },
+    {
+      "repository": "styled-components/styled-components",
+      "category": "构建与运行时",
+      "name": "styled-components"
+    },
+    {
+      "repository": "developit/preact",
+      "category": "前端框架",
+      "name": "Preact"
+    },
+    {
+      "repository": "date-fns/date-fns",
+      "category": "前端库",
+      "name": "date-fns"
+    },
+    {
+      "repository": "zenorocha/clipboard.js",
+      "category": "前端库",
+      "name": "clipboard.js"
+    },
+    {
+      "repository": "rubaxa/sortable",
+      "category": "前端库",
+      "name": "SortableJS"
+    },
+    {
+      "repository": "reactivex/rxjs",
+      "category": "前端库",
+      "name": "RxJS"
+    },
+    {
+      "repository": "greensock/gsap",
+      "category": "前端库",
+      "name": "GSAP"
+    },
+    {
+      "repository": "jashkenas/underscore",
+      "category": "前端库",
+      "name": "Underscore.js"
+    },
+    {
+      "repository": "codemirror/codemirror",
+      "category": "前端库",
+      "name": "CodeMirror"
+    },
+    {
+      "repository": "ai/nanoid",
+      "category": "前端库",
+      "name": "nanoid"
+    },
+    {
+      "repository": "lucide-icons/lucide",
+      "category": "前端库",
+      "name": "Lucide"
+    },
+    {
+      "repository": "js-cookie/js-cookie",
+      "category": "前端库",
+      "name": "js-cookie"
+    },
+    {
+      "repository": "lit/lit",
+      "category": "前端框架",
+      "name": "Lit"
+    },
+    {
+      "repository": "hammerjs/hammer.js",
+      "category": "前端库",
+      "name": "Hammer.js"
+    },
+    {
+      "repository": "khan/katex",
+      "category": "前端库",
+      "name": "KaTeX"
+    },
+    {
+      "repository": "vuejs/vue-router",
+      "category": "前端库",
+      "name": "Vue Router"
+    },
+    {
+      "repository": "video-dev/hls.js",
+      "category": "前端库",
+      "name": "Hls.js"
+    },
+    {
+      "repository": "liabru/matter-js",
+      "category": "前端库",
+      "name": "Matter.js"
+    },
+    {
+      "repository": "uuidjs/uuid",
+      "category": "前端库",
+      "name": "uuid"
+    },
+    {
+      "repository": "vuejs/pinia",
+      "category": "前端库",
+      "name": "Pinia"
+    },
+    {
+      "repository": "openlayers/openlayers",
+      "category": "前端库",
+      "name": "OpenLayers"
+    },
+    {
+      "repository": "prismjs/prism",
+      "category": "前端库",
+      "name": "Prism"
+    },
+    {
+      "repository": "mathjax/mathjax",
+      "category": "前端库",
+      "name": "MathJax"
+    },
+    {
+      "repository": "i18next/i18next",
+      "category": "前端库",
+      "name": "i18next"
+    },
+    {
+      "repository": "nodeca/js-yaml",
+      "category": "前端库",
+      "name": "js-yaml"
+    }
+  ],
+  "invalidUrls": [
+    "https://github.com.evil.invalid/niklasvh/html2canvas",
+    "https://fakegithub.com/niklasvh/html2canvas",
+    "https://github.com@evil.invalid/niklasvh/html2canvas",
+    "https://evil.invalid/https://github.com/niklasvh/html2canvas",
+    "https://evil.invalid/?url=https://github.com/niklasvh/html2canvas",
+    "https://github.com/niklasvh/html2canvas-extra",
+    "https://github.com/niklasvh/html2canvas.js",
+    "https://github.com/niklasvh/html2canvas.git-old",
+    "https://github.com/niklasvh/html2canvas%2Ffake",
+    "https://github.com/avinoamr/blueprintXjs",
+    "github.com/niklasvh/html2canvas"
+  ]
+}

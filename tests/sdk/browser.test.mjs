@@ -93,6 +93,36 @@ before(
         response.end('<script src="/jquery-3.7.1.min.js"></script>')
         return
       }
+      if (route === '/cdn-catalog') {
+        response.writeHead(200, { 'content-type': 'text/html' })
+        response.end(
+          '<!doctype html><title>CDN catalog fixture</title>' +
+            '<script src="https://cdn.bootcdn.net/ajax/libs/tgs-viewer/1.0.0/library.js"></script>' +
+            '<script src="https://cdnjs.cloudflare.com/ajax/libs/floating-ui-dom/1.0.0/library.js"></script>' +
+            '<script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.min.js"></script>' +
+            '<script src="https://cdn.bootcdn.net/ajax/libs/Sortable/1.0.0/library.js"></script>' +
+            '<script src="https://cdn.bootcdn.net/ajax/libs/sortable/1.0.0/library.js"></script>' +
+            '<script src="https://not-cdnjs.cloudflare.com/ajax/libs/nile-elements/1.0.0/library.js"></script>' +
+            '<a href="https://cdnjs.cloudflare.com/ajax/libs/react-date-picker/1.0.0/library.js">Download example</a>'
+        )
+        return
+      }
+      if (route === '/selfhost-catalog') {
+        response.writeHead(200, { 'content-type': 'text/html' })
+        response.end(
+          '<!doctype html><title>Selfhosted catalog fixture</title>' +
+            '<script src="/assets/element-ui/dist/index.js"></script>' +
+            '<script src="/assets/nile-elements/index.js"></script>' +
+            '<script src="' +
+            peerOrigin +
+            '/vendor/floating-ui.dom.umd.min.js"></script>' +
+            '<link rel="stylesheet" href="/assets/docsearch-css/style.css">' +
+            '<script src="/assets/index.js"></script>' +
+            '<script src="/assets/element-ui-extra/index.js"></script>' +
+            '<a href="/assets/aframe-v1.8.0.min.js">Download example</a>'
+        )
+        return
+      }
       response.writeHead(route === '/missing' ? 404 : 200, {
         'content-type': 'text/html',
         ...(route === '/positive'
@@ -237,6 +267,46 @@ test('resource signatures retain versions without runtime globals', async () => 
     const technology = (await detectPage(page)).technologies.find(technology => technology.name === 'jQuery')
     assert.equal(technology.version, '3.7.1')
     assert.ok(technology.evidence.some(evidence => evidence.includes('jquery-3.7.1.min.js')))
+  } finally {
+    await page.close()
+  }
+})
+
+test('bundled BootCDN and cdnjs catalogs detect loaded packages without conflating names or prose links', async () => {
+  const page = await browser.newPage()
+  try {
+    await page.route(/^https:\/\/(?:cdn\.bootcdn\.net|(?:not-)?cdnjs\.cloudflare\.com)\//, route =>
+      route.fulfill({ contentType: 'text/javascript', body: '// fixture dependency' })
+    )
+    await page.goto(origin + '/cdn-catalog')
+    const report = await detectPage(page)
+    for (const name of ['tgs-viewer', 'floating-ui-dom', 'Bootstrap', 'SortableJS', 'HubSpot Sortable']) {
+      assert.ok(names(report).includes(name), name + ': ' + JSON.stringify(report.technologies))
+    }
+    assert.equal(report.technologies.filter(technology => technology.name === 'Bootstrap').length, 1)
+    for (const name of ['nile-elements', 'react-date-picker']) assert.ok(!names(report).includes(name), name + ' false positive')
+  } finally {
+    await page.close()
+  }
+})
+
+test('bundled selfhosted catalog detects local and separate asset hosts with directory-qualified generic entries', async () => {
+  const page = await browser.newPage()
+  try {
+    await page.route('**/assets/**', route =>
+      route.fulfill({
+        contentType: new URL(route.request().url()).pathname.endsWith('.css') ? 'text/css' : 'text/javascript',
+        body: '/* fixture dependency */'
+      })
+    )
+    await page.goto(origin + '/selfhost-catalog')
+    const report = await detectPage(page)
+    for (const name of ['element-ui', 'nile-elements', 'floating-ui-dom', 'docsearch-css']) {
+      assert.ok(names(report).includes(name), name + ': ' + JSON.stringify(report.technologies))
+    }
+    for (const name of ['aframe', 'react-router', 'material-ui', 'cheerio', 'ky']) {
+      assert.ok(!names(report).includes(name), name + ' false positive')
+    }
   } finally {
     await page.close()
   }

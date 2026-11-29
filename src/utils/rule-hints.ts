@@ -589,7 +589,7 @@ export const createHintScanner = (hints: Iterable<string>): HintScanner => {
         }
       }
       const direct = new Map<string, boolean>()
-      return hint => {
+      return (hint: string) => {
         if (indexed.has(hint)) return present.has(hint)
         let hit = direct.get(hint)
         if (hit === undefined) {

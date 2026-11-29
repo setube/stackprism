@@ -1,7 +1,13 @@
 // @ts-nocheck
 /* eslint-disable */
 import { createHintScanner, extractRuleHints } from '@/utils/rule-hints'
-import { attributionPolicyOf, createResourceAttribution, hasAttributedMatch, isPackageCdnHost } from '@/utils/resource-attribution'
+import {
+  attributionPolicyOf,
+  createResourceAttribution,
+  hasAttributedMatch,
+  isPackageCdnHost,
+  isPackageCdnUrl
+} from '@/utils/resource-attribution'
 
 const yieldToMainThread = () =>
   typeof globalThis.scheduler?.yield === 'function' ? globalThis.scheduler.yield() : new Promise(resolve => setTimeout(resolve, 0))
@@ -17,6 +23,7 @@ export const detectPageTechnologies = async (ruleConfig: Record<string, unknown>
   const ruleCombinedCache = new WeakMap()
   const ruleHintCache = new WeakMap()
   const lineProbeCache = new WeakMap()
+  const matchedFrontendRules = []
   const resources = collectResources()
   const classTokens = collectClassTokens()
   const cssVariables = collectCssVariables()
@@ -420,12 +427,28 @@ export const detectPageTechnologies = async (ruleConfig: Record<string, unknown>
       if (!normalized || seen.has(normalized) || knownNames.has(normalized)) {
         continue
       }
+      if (matchesDetectedFrontendResource(rawUrl)) {
+        continue
+      }
       seen.add(normalized)
       add('前端库', `疑似前端库: ${info.name}`, '低', `兜底识别：根据脚本文件名 ${info.fileName} 判断，未匹配到内置规则或官网链接`)
       if (seen.size >= 20) {
         break
       }
     }
+  }
+
+  // 包名和入口文件名可能不同（semantic-ui / semantic.min.js），用已命中的前端规则确认每个候选，覆盖同库的多个文件。
+  function matchesDetectedFrontendResource(url) {
+    return matchedFrontendRules.some(({ rule, policy }) => {
+      if (!shouldMatchTarget(rule, 'resources') || (rule.excludePackageCdn === true && isPackageCdnUrl(url))) return false
+      const combined = getCompiledCombinedPattern(rule)
+      const patterns = combined ? [combined] : getCompiledRulePatterns(rule)
+      return patterns.some(pattern => {
+        pattern.lastIndex = 0
+        return pattern.test(url) && acceptsResourceMatch(pattern, url, policy)
+      })
+    })
   }
 
   function extractMinifiedScriptLibrary(rawUrl) {
@@ -573,6 +596,7 @@ export const detectPageTechnologies = async (ruleConfig: Record<string, unknown>
     const normalized = String(name || '')
       .toLowerCase()
       .replace(/^疑似前端库:\s*/, '')
+      .replace(/\s+\([^()]+\)$/, '')
       .replace(/(?:\.js|js)$/i, '')
       .replace(/(?:[._-]pkgd)$/i, '')
       .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, '')
@@ -580,6 +604,7 @@ export const detectPageTechnologies = async (ruleConfig: Record<string, unknown>
       clipboardjs: 'clipboard',
       jquerycompat: 'jquery',
       imagesloadedjs: 'imagesloaded',
+      hubspotsortable: 'sortable',
       layerjs: 'layer',
       slickcarousel: 'slick',
       twitterbootstrap: 'bootstrap',
@@ -594,6 +619,7 @@ export const detectPageTechnologies = async (ruleConfig: Record<string, unknown>
     }
     const aliases = {
       angular: { category: '前端框架', name: 'Angular' },
+      bootstrap: { category: 'UI / CSS 框架', name: 'Bootstrap' },
       jquery: { category: '前端框架', name: 'jQuery' },
       jquerycompat: { category: '前端框架', name: 'jQuery' },
       layer: { category: '前端库', name: 'Layer.js' },
@@ -1072,17 +1098,15 @@ ${html}`
         continue
       }
       const confidence = match.confidence || context.confidence || rule.confidence || '中'
+      const category = rule.category || context.defaultCategory || '其他库'
+      if (['前端库', '前端框架', 'UI / CSS 框架'].includes(category)) {
+        matchedFrontendRules.push({ rule, policy: context.attributionPolicy || attributionPolicyOf(category) })
+      }
       const prefix = typeof context.evidencePrefix === 'function' ? context.evidencePrefix(rule) : context.evidencePrefix || ''
       const extras: { version?: string; url?: string } = {}
       if (match.version) extras.version = match.version
       if (rule.url) extras.url = rule.url
-      add(
-        rule.category || context.defaultCategory || '其他库',
-        rule.name,
-        confidence,
-        `${prefix}${match.evidence}`,
-        Object.keys(extras).length ? extras : undefined
-      )
+      add(category, rule.name, confidence, `${prefix}${match.evidence}`, Object.keys(extras).length ? extras : undefined)
     }
   }
 
@@ -1239,7 +1263,8 @@ ${html}`
     const matchResource = shouldMatchTarget(rule, 'resources')
     const matchHtml = !ruleResourceOnly && !context.resourceOnly && shouldMatchTarget(rule, 'html')
     const includePageUrl = Array.isArray(rule.matchIn) && rule.matchIn.includes('url')
-    const allResources = getContextResources(context, includePageUrl)
+    const excludePackageCdn = rule.excludePackageCdn === true
+    const allResources = getContextResources(context, includePageUrl, excludePackageCdn)
     const htmlText = context.text || ''
     // 外站被动资源和源码里的外站链接能否作为证据，按规则类别定（见 utils/resource-attribution）；第三方服务类列表和自定义规则不限制
     const policy = context.attributionPolicy || attributionPolicyOf(rule.category || context.defaultCategory || '其他库')
@@ -1273,7 +1298,7 @@ ${html}`
     const combined = getCompiledCombinedPattern(rule)
     if (combined) {
       if (matchResource) {
-        const resource = findMatchingResource(combined, allResources, context, includePageUrl, policy)
+        const resource = findMatchingResource(combined, allResources, context, includePageUrl, excludePackageCdn, policy)
         if (resource) {
           return {
             confidence: rule.confidence || context.resourceConfidence || '高',
@@ -1294,7 +1319,7 @@ ${html}`
     const patterns = getCompiledRulePatterns(rule)
     for (const pattern of patterns) {
       if (matchResource) {
-        const resource = findMatchingResource(pattern, allResources, context, includePageUrl, policy)
+        const resource = findMatchingResource(pattern, allResources, context, includePageUrl, excludePackageCdn, policy)
         if (resource) {
           return {
             confidence: rule.confidence || context.resourceConfidence || '高',
@@ -1329,11 +1354,12 @@ ${html}`
     return context._resourceTextEnd
   }
 
-  function getContextResources(context, includePageUrl) {
-    const key = includePageUrl ? '_resourcesWithPage' : '_resources'
+  function getContextResources(context, includePageUrl, excludePackageCdn = false) {
+    const key = (includePageUrl ? '_resourcesWithPage' : '_resources') + (excludePackageCdn ? 'WithoutPackageCdn' : '')
     if (!context[key]) {
-      const list = context.resources?.all || []
-      context[key] = includePageUrl ? unique([location.href, ...list]) : list
+      const all = context.resources?.all || []
+      const list = excludePackageCdn ? all.filter(url => !isPackageCdnUrl(url)) : all
+      context[key] = includePageUrl && (!excludePackageCdn || !isPackageCdnUrl(location.href)) ? unique([location.href, ...list]) : list
     }
     return context[key]
   }
@@ -1349,11 +1375,11 @@ ${html}`
     return probe
   }
 
-  function findMatchingResource(pattern, resources, context, includePageUrl, policy) {
+  function findMatchingResource(pattern, resources, context, includePageUrl, excludePackageCdn, policy) {
     if (!resources.length) return undefined
     const probe = getLineProbe(pattern)
     if (probe) {
-      const key = includePageUrl ? '_resourceLinesWithPage' : '_resourceLines'
+      const key = (includePageUrl ? '_resourceLinesWithPage' : '_resourceLines') + (excludePackageCdn ? 'WithoutPackageCdn' : '')
       if (context[key] === undefined) context[key] = resources.join('\n')
       if (!probe.test(context[key])) return undefined
     }

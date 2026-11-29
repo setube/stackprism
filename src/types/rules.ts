@@ -10,6 +10,7 @@ export interface RawJsonRule {
   selectors?: string[]
   globals?: string[]
   matchIn?: string[]
+  excludePackageCdn?: boolean
   url?: string
   evidence?: string
   source?: string

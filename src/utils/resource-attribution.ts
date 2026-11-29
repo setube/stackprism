@@ -280,6 +280,8 @@ const executedKey = (url: string): string =>
 
 const hostOfUrl = (url: string): string => findUrlSpan(url, 0, 0, true)?.host || ''
 
+export const isPackageCdnUrl = (url: string): boolean => isPackageCdnHost(hostOfUrl(url))
+
 // 公共包 CDN 的路径形态（/npm/包@版本、/gh/用户/仓库@版本、/ajax/libs/库/版本、/包@版本/）：
 // 未收录的镜像上执行过脚本，也不让整个主机归本站
 const PACKAGE_PATH = /^\/(?:npm\/|gh\/|combine\/|ajax\/libs\/|cdnjs\/|(?:@[\w.-]+\/)?[\w.-]+@[\w.^~-]+\/)/i

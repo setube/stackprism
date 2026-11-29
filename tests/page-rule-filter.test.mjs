@@ -72,11 +72,15 @@ test('按资源里出现的 resourceHints 和必需字面量裁剪注入页面�
   assert.equal('dynamicTechnologies' in selected, false)
 })
 
-test('探测不到资源时不裁剪规则', async () => {
+test('探测不到资源时移除只能匹配资源的规则，但保留页面 URL 和自定义规则', async () => {
   const { selectPageDetectorRules } = await loadModule()
   const selected = selectPageDetectorRules(pageRules, null)
-  assert.deepEqual(selected.frontendExtra, pageRules.frontendExtra)
+  assert.deepEqual(selected.frontendExtra.map(rule => rule.name), ['Vue', 'Hugo', 'Foo'])
   assert.deepEqual(selected.websitePrograms, pageRules.websitePrograms)
+  assert.deepEqual(selected.websitePrograms.map(rule => rule.name), ['WordPress', 'Hashnode'])
+  assert.equal(selected.frontendExtra.some(rule => rule.name === 'lodash'), false)
+  assert.equal(selected.frontendExtra.some(rule => rule.name === 'dayjs'), false)
+  assert.deepEqual(selected.customRules, pageRules.customRules)
   assert.equal('bundleLicenseLibraries' in selected, false)
 })
 

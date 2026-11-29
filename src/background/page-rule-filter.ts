@@ -1,6 +1,6 @@
 // 页面检测只注入可能命中的规则：先在页面里取一次资源 URL，带 resourceHints 的规则按 resourceHints 裁剪，
 // 只能靠资源 URL 命中的规则再按必需字面量裁剪，其余规则原样保留。
-// 探测不到资源时不裁剪，与 page-detector 在资源为空时退回整页文本判断的逻辑保持一致。
+// 没有资源时，移除只能从资源 URL 命中的规则；页面 URL 规则仍然保留。
 import type { HintLookup } from '@/utils/rule-hints'
 import { createRuleListsScannerCache, getRuleAutoHints, getRuleResourceHints, passesResourceHintLookup } from './rule-matcher'
 
@@ -40,7 +40,20 @@ const canMatchResources = (rule: any, lookup: HintLookup, href: string): boolean
 
 export const selectPageDetectorRules = (pageRules: PageRules, probe: PageResourceProbe | null): PageRules => {
   const entries = Object.entries(pageRules || {}).filter(([key]) => !SERVICE_WORKER_ONLY_KEYS.has(key))
-  if (!probe) return Object.fromEntries(entries)
+  if (!probe) {
+    const selectedWithoutResources = entries.map(([key, value]) => {
+      if (key === 'customRules' || !Array.isArray(value)) return [key, value] as const
+      return [
+        key,
+        value.filter(rule => {
+          if (!isResourceScopedRule(rule)) return true
+          const matchIn = Array.isArray(rule?.matchIn) ? rule.matchIn : []
+          return matchIn.includes('url')
+        })
+      ] as const
+    })
+    return Object.fromEntries(selectedWithoutResources)
+  }
   const prunable = entries.filter(([key, value]) => key !== 'customRules' && Array.isArray(value))
   const lookup = getPruneScanner(prunable.map(([, value]) => value)).scan(probe.text)
   const href = String(probe.href || '').toLowerCase()
