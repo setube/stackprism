@@ -112,6 +112,7 @@ const NON_ASCII = /[^\x00-\x7f]/
 // Mastodon 截断显示的链接：可见文字只剩主机后半段和路径（om/_next/image…），按外层 <a> 的 href 判断
 const ANCHOR_WINDOW = 4096
 const HREF_ATTRIBUTE = /\shref=(?:"([^"]*)"|'([^']*)')/i
+const SERVER_ROUTE_HREF = /\.(?:php\d*|phtml|asp|aspx|jsp|jspx|action|do|shtml?|cfm|cgi|pl|asmx|ashx|axd|svc|txt|xml)(?:[/?#]|$)/i
 
 interface UrlSpan {
   host: string
@@ -208,10 +209,15 @@ const findBareHostSpan = (text: string, index: number, tokenStart: number): UrlS
 // 同一个 <a> 里的多个记号复用上一次找到的锚点，href 只解析一次
 interface Anchor {
   text: string
+  open: number
   tagEnd: number
   close: number
   href: string
   host: string
+  pathKey?: string
+  singleSegmentPath?: boolean
+  sameSite?: boolean
+  executed?: boolean
 }
 let lastAnchor: Anchor | null = null
 const CLOSE_ANCHOR = /<\/a[\s>]/
@@ -223,7 +229,7 @@ const anchorAt = (text: string, tokenStart: number): Anchor | null => {
   if (offset < 0) return null
   const open = windowStart + offset
   const tagEnd = text.indexOf('>', open)
-  if (tagEnd < 0 || tagEnd >= tokenStart) return null
+  if (tagEnd < 0) return null
   // 闭合标签也只在窗口内找：脚本字符串里写成 <\/a> 的链接不会每次都扫到全文末尾
   const limit = Math.min(text.length, tokenStart + ANCHOR_WINDOW)
   const found = text.slice(tagEnd, limit).search(CLOSE_ANCHOR)
@@ -235,7 +241,7 @@ const anchorAt = (text: string, tokenStart: number): Anchor | null => {
   if (close < tokenStart) return null
   const href = HREF_ATTRIBUTE.exec(text.slice(open, tagEnd))
   const value = href?.[1] ?? href?.[2] ?? ''
-  lastAnchor = { text, tagEnd, close, href: value, host: value ? hostOfUrl(value) : '' }
+  lastAnchor = { text, open, tagEnd, close, href: value, host: value ? hostOfUrl(value) : '' }
   return lastAnchor
 }
 
@@ -246,6 +252,51 @@ const findAnchorSpan = (text: string, index: number, tokenStart: number): UrlSpa
   const anchor = anchorAt(text, tokenStart)
   if (!anchor?.host || !anchor.href.includes(token)) return null
   return { host: anchor.host, hostEnd: tokenStart, pathEnd: tokenEnd, tokenStart, tokenEnd }
+}
+
+// 技术目录和搜索页经常把库名放在普通链接标题、详情 URL 或描述里；它们不是页面实际加载的技术证据。
+// 仍保留同站服务端路由扩展名（.php / .jsp / .action 等）作为运行时线索。
+const ignoredPassiveSourceEnd = (text: string, index: number, matchedText: string, attribution: ResourceAttribution): number => {
+  const anchor = anchorAt(text, index)
+  if (anchor) {
+    const href = anchor.href
+    if (/[\"'`]/.test(text[anchor.open - 1] || '')) return -1
+    if (anchor.pathKey === undefined) {
+      const pathname = href.replace(/^(?:[a-z][a-z0-9+.-]*:)?\/\/[^/]*/i, '').split(/[?#]/)[0]
+      anchor.pathKey = pathname.toLowerCase().replace(/[^a-z0-9]/g, '')
+      anchor.singleSegmentPath = pathname.split('/').filter(Boolean).length === 1
+    }
+    const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '')
+    const matchedKey = normalize(matchedText)
+    const matchIsLinked = matchedKey.length >= 4 && anchor.pathKey.includes(matchedKey)
+    if (matchIsLinked && !SERVER_ROUTE_HREF.test(href)) {
+      anchor.executed ??= attribution.isExecutedUrl(href)
+      if (!anchor.executed) {
+        const packageCdn = isPackageCdnHost(anchor.host)
+        if (packageCdn) return Math.max(anchor.close, index + 1)
+        if (anchor.singleSegmentPath) {
+          anchor.sameSite ??= attribution.isSameSiteUrl(href)
+          if (anchor.sameSite) return Math.max(anchor.close, index + 1)
+        }
+      }
+    }
+  }
+
+  const openTag = text.lastIndexOf('<', index)
+  const closeTag = text.lastIndexOf('>', index)
+  if (openTag > closeTag && /^<meta\b/i.test(text.slice(openTag, openTag + 8))) {
+    const tagEnd = text.indexOf('>', openTag)
+    if (tagEnd >= index) {
+      const tag = text.slice(openTag, tagEnd + 1)
+      if (/(?:name|property)\s*=\s*["'](?:description|og:description)["']/i.test(tag)) return tagEnd + 1
+    }
+  }
+
+  if (openTag >= 0 && closeTag > openTag && /^<title\b/i.test(text.slice(openTag, openTag + 7))) {
+    const titleEnd = text.indexOf('</title', index)
+    if (titleEnd >= index) return titleEnd + '</title'.length
+  }
+  return -1
 }
 
 // index 处所在 URL 的主机和路径位置；不在带主机的 URL 里（正文、相对地址）返回 null。
@@ -312,6 +363,8 @@ export interface ResourceAttribution {
   // 资源 URL 里能算作本站证据的部分：本站或页面执行的资源返回整条，外站被动资源返回空串，
   // 本站地址里嵌着外站地址（图片代理、跳转参数）时只保留外站地址之前的部分，外站图片代理里嵌着本站地址时取本站那段
   ownPart(url: string): string
+  isExecutedUrl(url: string): boolean
+  isSameSiteUrl(url: string): boolean
   // 文本 index 处开始的命中能否算作本站证据：能则返回 -1，不能则返回接着找的位置（该 URL 记号或主机名之后）。
   // resourceEnd 之前是逐行列出的资源 URL，之后是页面源码
   rejectMatchAt(text: string, index: number, policy: AttributionPolicy, floor?: number, resourceEnd?: number): number
@@ -381,6 +434,13 @@ export const createResourceAttribution = (
   const ownPartCache = new Map<string, string>()
 
   return {
+    isExecutedUrl(url) {
+      return executed.has(executedKey(String(url || '')))
+    },
+    isSameSiteUrl(url) {
+      const host = hostOfUrl(String(url || ''))
+      return !host || getRegistrableDomain(host) === pageSite
+    },
     ownPart(url) {
       const value = String(url || '')
       if (!pageSite) return value
@@ -408,7 +468,10 @@ export const createResourceAttribution = (
         return foreignEmbeddedEnd(text, index, span.hostEnd, span.tokenEnd) < 0 ? -1 : rejected
       }
       const onHost = index < span.hostEnd
-      const accepted = policy === 'hosting' ? onHost : onHost && (isPackageCdnHost(span.host) || declaredHosts.has(span.host))
+      // 页面源码里的普通超链接不表示页面加载或使用了公共 CDN 上的库。实际脚本和样式表会单独按资源 URL 匹配；
+      // 这里仅保留资源段中的公共 CDN 主机匹配，避免目录页列出大量包链接时把它们全部识别成技术栈。
+      const accepted =
+        policy === 'hosting' ? onHost : onHost && ((resource && isPackageCdnHost(span.host)) || declaredHosts.has(span.host))
       return accepted ? -1 : rejected
     }
   }
@@ -447,6 +510,14 @@ export const hasAttributedMatch = (
     if (!match) return false
     // 零宽命中（只有先行断言的组合正则）没有落点，不按 URL 判断
     if (!match[0]) return true
+    if (policy === 'identity' && match.index >= resourceEnd) {
+      const ignoredEnd = ignoredPassiveSourceEnd(text, match.index, match[0], attribution)
+      if (ignoredEnd >= 0) {
+        global.lastIndex = ignoredEnd
+        floor = ignoredEnd
+        continue
+      }
+    }
     const resumeAt = attribution.rejectMatchAt(text, match.index, policy, floor, resourceEnd)
     if (resumeAt < 0) return true
     global.lastIndex = resumeAt

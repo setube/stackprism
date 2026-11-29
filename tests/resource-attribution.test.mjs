@@ -165,6 +165,17 @@ test('页面执行的资源整条算本站，执行它的主机也算；公共�
   assert.equal(acceptsResource(/_next\/static/, 'https://assets.friend-cdn.net/_next/static/chunks/main.js'), true)
 })
 
+test('公共包 CDN 的目录链接不会作为页面源码证据，但真实加载的资源仍可识别', () => {
+  const url = 'https://cdn.bootcdn.net/ajax/libs/react/18.2.0/umd/react.production.min.js'
+  const directory = createResourceAttribution('https://www.bootcdn.cn/all/')
+  const anchor = `<a href="${url}">React</a>`
+  const loaded = createResourceAttribution('https://www.example.com/', [url])
+
+  assert.equal(hasAttributedMatch(/react(?:\.production|\.development)?(?:\.min)?\.js/i, anchor, directory, 'identity'), false)
+  assert.equal(hasAttributedMatch(/react(?:\.production|\.development)?(?:\.min)?\.js/i, url, loaded, 'identity', url.length), true)
+  assert.equal(hasAttributedMatch(/react(?:\.production|\.development)?(?:\.min)?\.js/i, anchor, loaded, 'identity'), true)
+})
+
 test('源码里路径以 .js / .css 结尾的外站链接不算执行过的资源', () => {
   assert.equal(accepts(/chart\.js/i, '<a href="https://www.npmjs.com/package/chart.js">链接</a>'), false)
   assert.equal(accepts(/three\.js/i, '<a href="https://github.com/mrdoob/three.js">three</a>'), false)

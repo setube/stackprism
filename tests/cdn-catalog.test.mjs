@@ -159,3 +159,37 @@ test('浏览库目录和正文中的 CDN 示例不会识别为已使用这些依
   )
   assert.deepEqual(identities(result), [])
 })
+
+test('BootCDN 目录中的框架和 UI 库链接不会被通用页面规则误认为已加载', async () => {
+  const allPageRules = loadPageRules(JSON.parse(readFileSync(new URL('../public/rules/index.json', import.meta.url), 'utf8')).files.filter(file => file.startsWith('page/')))
+  const html = [
+    '<a href="https://cdn.bootcdn.net/ajax/libs/react/18.2.0/umd/react.production.min.js">React</a>',
+    '<a href="https://cdn.bootcdn.net/ajax/libs/vue/3.4.0/vue.global.prod.js">Vue</a>',
+    '<a href="https://cdn.bootcdn.net/ajax/libs/angular.js/1.8.3/angular.min.js">AngularJS</a>',
+    '<a href="https://cdn.bootcdn.net/ajax/libs/antd/5.0.0/antd.min.js">Ant Design</a>',
+    '<a href="/react-relay/">React Relay</a>',
+    '<a href="/chart.js/">Chart.js</a>',
+    '<a href="/workbox-sw/">Workbox</a>',
+    '<meta name="description" content="Angular, Vue and React libraries available here">',
+    '<title>React Vue Angular libraries</title>'
+  ].join(' ')
+  const directory = await runPageDetector(allPageRules, { href: 'https://www.bootcdn.cn/all/', html })
+  const loaded = await runPageDetector(allPageRules, {
+    href: 'https://www.bootcdn.cn/all/',
+    html,
+    scripts: [
+      'https://cdn.bootcdn.net/ajax/libs/react/18.2.0/umd/react.production.min.js',
+      'https://cdn.bootcdn.net/ajax/libs/vue/3.4.0/vue.global.prod.js',
+      'https://cdn.bootcdn.net/ajax/libs/angular.js/1.8.3/angular.min.js',
+      'https://cdn.bootcdn.net/ajax/libs/antd/5.0.0/antd.min.js'
+    ]
+  })
+  const detected = new Set(identities(directory))
+  for (const name of ['React', 'Vue', 'Angular / AngularJS', 'Ant Design']) {
+    assert.equal([...detected].some(identity => identity.endsWith('::' + name)), false, name)
+  }
+  const loadedNames = new Set(identities(loaded))
+  for (const name of ['React', 'Vue', 'Angular / AngularJS', 'Ant Design']) {
+    assert.equal([...loadedNames].some(identity => identity.endsWith('::' + name)), true, name)
+  }
+})
