@@ -12,6 +12,10 @@ Every technology entry shows a confidence pill with one of three levels:
 
 The Highlights tab shows only high-confidence results by default.
 
+## Project Links
+
+Results with a known project URL show an external-link button beside the name. Click it to open the project website, or click the name to view evidence and sources. Themes, plugins, and modules support the same action. WordPress themes prefer the website declared in the stylesheet header. Results without a valid URL do not show the link button.
+
 ## Evidence
 
 Each card shows up to 4 lines of evidence. Common evidence types include DOM markers, resource URLs, response headers, and dynamic-load records, for example:

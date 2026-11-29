@@ -7,6 +7,20 @@
           "defaults": { "confidence": "高", "kind": "博客平台" },
           "rules": [
             {
+              "name": "AnHeYu",
+              "kind": "Go 博客 / CMS",
+              "url": "https://github.com/anzhiyu-c/anheyu-app",
+              "matchIn": ["html"],
+              "selectors": [
+                "style#anheyu-custom-css",
+                "script#anheyu-custom-js",
+                "div#anheyu-custom-footer",
+                "head [data-anheyu-custom-head]",
+                "div#frontend-layout.frontend-layout:has(> main#frontend-main):has(header [data-site-header-toolbar])",
+                "html:has(title#app-title) #app[data-v-app] .frontendLayout:has(> main.frontend-main):has(> footer#footer-container)"
+              ]
+            },
+            {
               "name": "Tumblr",
               "url": "https://www.tumblr.com",
               "matchType": "regex",

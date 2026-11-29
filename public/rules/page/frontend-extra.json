@@ -280,6 +280,14 @@
         },
         "rules": [
           {
+            "name": "Telegram Mini Apps",
+            "url": "https://core.telegram.org/bots/webapps",
+            "confidence": "中",
+            "matchIn": ["resources"],
+            "patterns": ["(?:^|\\n)https://telegram\\.org/js/telegram-web-app\\.js(?:[?#]|$)"],
+            "globals": ["Telegram.WebApp"]
+          },
+          {
             "name": "Lodash",
             "patterns": ["lodash(?:\\.min)?\\.js|lodash-es", "__lodash_hash_undefined__"],
             "globals": ["_.runInContext"],

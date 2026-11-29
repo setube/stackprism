@@ -186,6 +186,7 @@ export const runPageDetectorResult = async (pageRules, fixture) => {
   }
   const windowObject = { document, CSS: { escape: value => value }, __SP_RULES__: pageRules }
   for (const name of globals) windowObject[name] = {}
+  Object.assign(windowObject, fixture.globalValues || {})
   const context = {
     window: windowObject,
     document,

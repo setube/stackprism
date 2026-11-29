@@ -6,7 +6,6 @@ const themeStyleFetchCache = new Map<string, { expiresAt: number; value: string 
 
 const cleanWordPressThemeHeaderValue = (value: unknown) =>
   String(value || '')
-    .replace(/[ -]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 300)

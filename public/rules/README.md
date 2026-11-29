@@ -55,6 +55,8 @@
 
 除了枚举规则，后台还会从页面资源里发现的 `/wp-content/themes/{slug}/` 目录反推 `style.css`，读取 WordPress 标准主题头字段，例如 `Theme Name`、`Theme URI`、`Author`、`Version`、`Template` 和 `Text Domain`。这类结果属于运行时探测，不放进 JSON 规则列表。
 
+主题、插件和模块规则中的 `url` 会保留到静态与动态识别结果中。WordPress 主题优先使用样式头中的有效 `Theme URI`，其次使用 `Author URI`。目录提取结果也会按 CMS 和扩展类型，从 `public/tech-links.json` 中已有的 WordPress、Drupal 官方目录链接查找对应项目，不为未知目录猜测网址。识别结果旁的外链按钮可直接打开这些链接。
+
 `page/drupal-modules.json` 和 `page/drupal-themes.json` 是根据 Drupal.org 公开项目接口补充的模块和主题规则，识别 `/modules/contrib/{machine}/`、`/modules/custom/{machine}/`、`/themes/contrib/{machine}/`、`/themes/custom/{machine}/` 等资源路径。规则只匹配资源 URL，并使用 `resourceHints` 快速跳过无关资源。
 
 `page/php-ecosystem-assets.json` 是人工维护的 PHP 生态资源路径规则，覆盖 Laravel 生态包、Symfony Bundle、PHP CMS、电商、后台、网盘、Webmail、数据库管理等常见系统。该文件里的批量规则默认使用 `resourceOnly: true` 和 `resourceHints`，只根据页面实际加载过的资源 URL 判断，不把整页源码当作大范围关键词池。

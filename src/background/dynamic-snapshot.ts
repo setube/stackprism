@@ -593,7 +593,8 @@ const applyDynamicRuleList = (add, rules, context, sourceLabel, defaultCategory,
         rule.category || defaultCategory || '其他库',
         rule.name,
         rule.confidence || '中',
-        `${evidencePrefix(rule)}资源 URL 匹配 ${shortHeaderUrl(frontendLookupUrl)}`
+        `${evidencePrefix(rule)}资源 URL 匹配 ${shortHeaderUrl(frontendLookupUrl)}`,
+        rule.url ? { url: rule.url } : undefined
       )
       continue
     }
@@ -626,7 +627,13 @@ const applyDynamicRuleList = (add, rules, context, sourceLabel, defaultCategory,
     if (!matched) {
       continue
     }
-    add(category, rule.name, rule.confidence || '中', `${evidencePrefix(rule)}${sourceLabel} 匹配`)
+    add(
+      category,
+      rule.name,
+      rule.confidence || '中',
+      `${evidencePrefix(rule)}${sourceLabel} 匹配`,
+      rule.url ? { url: rule.url } : undefined
+    )
   }
 }
 

@@ -138,20 +138,32 @@
                   <span class="count">{{ t('count', { n: group.items.length }) }}</span>
                 </h2>
                 <div class="tech-grid">
-                  <button
-                    v-for="tech in group.items"
-                    :key="`${tech.name}|${tech.category}`"
-                    type="button"
-                    class="tech-row"
-                    :title="t('detail.viewDetail', { name: tech.name })"
-                    @click="openTechDetail(tech)"
-                  >
-                    <TechChip :name="tech.name" :display-name="tTechName(tech.name)" :url="tech.url" />
-                    <span class="tech-row-name">
-                      {{ tTechName(tech.name) }}
-                      <span v-if="tech.version" class="tech-row-version">{{ tech.version }}</span>
-                    </span>
-                  </button>
+                  <div v-for="tech in group.items" :key="`${tech.name}|${tech.category}`" class="tech-item">
+                    <button
+                      type="button"
+                      class="tech-row"
+                      :title="t('detail.viewDetail', { name: tech.name })"
+                      @click="openTechDetail(tech)"
+                    >
+                      <TechChip :name="tech.name" :display-name="tTechName(tech.name)" :url="tech.url" />
+                      <span class="tech-row-name">
+                        {{ tTechName(tech.name) }}
+                        <span v-if="tech.version" class="tech-row-version">{{ tech.version }}</span>
+                      </span>
+                    </button>
+                    <a
+                      v-if="tech.url"
+                      class="tech-row-link"
+                      :href="tech.url"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      :title="t('detail.openSite', { name: tech.name })"
+                      :aria-label="t('detail.openSite', { name: tech.name })"
+                      @click.prevent="openTechnologyLink(tech)"
+                    >
+                      <ExternalLink :size="12" :stroke-width="2" aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
               </section>
             </section>
@@ -1927,6 +1939,10 @@
     gap: 16px;
   }
 
+  .category {
+    min-width: 0;
+  }
+
   .category h2 {
     align-items: baseline;
     color: var(--muted);
@@ -1957,6 +1973,12 @@
     gap: 2px;
   }
 
+  .tech-item {
+    align-items: center;
+    display: inline-flex;
+    max-width: 100%;
+  }
+
   // 单个技术 chip:色块图标 + 名字
   .tech-row {
     align-items: center;
@@ -1966,8 +1988,10 @@
     color: var(--text);
     cursor: pointer;
     display: inline-flex;
+    flex: 1 1 auto;
     font: inherit;
     gap: 6px;
+    min-width: 0;
     padding: 4px 8px;
     text-align: left;
     transition: background 0.15s ease;
@@ -1978,6 +2002,32 @@
 
     &:focus-visible {
       background: var(--accent-soft);
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+  }
+
+  .tech-row-link {
+    align-items: center;
+    border-radius: 5px;
+    color: var(--muted);
+    display: inline-flex;
+    flex: 0 0 28px;
+    height: 28px;
+    justify-content: center;
+    text-decoration: none;
+    transition:
+      background 0.15s ease,
+      color 0.15s ease;
+
+    &:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    &:focus-visible {
+      background: var(--accent-soft);
+      color: var(--accent);
       outline: 2px solid var(--accent);
       outline-offset: -2px;
     }
