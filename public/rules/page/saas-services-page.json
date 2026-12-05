@@ -2284,6 +2284,10 @@
               "patterns": ["js\\.appsignal\\.com|errors\\.appsignal\\.com|appsignal\\.com/[^\\s\"'<>]*(?:javascript|front-end|rum)"]
             },
             {
+              "name": "LogBrew",
+              "patterns": ["api\\.logbrew\\.co/v1/events"]
+            },
+            {
               "name": "Elastic APM RUM",
               "patterns": ["elastic-apm-rum|elastic\\.co/[^\\s\"'<>]*(?:apm-rum|rum-agent)|/intake/v[0-9]/rum/events"]
             },
